@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "528062172099",
+    "project_id": "debtrix-d681b",
+    "storage_bucket": "debtrix-d681b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:528062172099:android:daa694814ae48f60828b76",
+        "android_client_info": {
+          "package_name": "com.safaa.smart_expense_splitter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnhgn9SUdJMl4gNuC8u3nIsQ0R6c0zLSI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

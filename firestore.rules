@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Users ─────────────────────────────────────────────────────
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // Allow other authenticated users to search by email (for adding to groups)
+      allow read: if request.auth != null;
+      // Only the user can write their own profile
+      allow write: if request.auth != null && request.auth.uid == userId;
+      // Allow creating new user on signup
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ─── Groups ────────────────────────────────────────────────────
+    match /groups/{groupId} {
+      // Any authenticated user can read groups (filtered client-side by membership)
+      allow read: if request.auth != null;
+      // Any authenticated user can create a group
+      allow create: if request.auth != null;
+      // Only group members can update
+      allow update: if request.auth != null &&
+        request.auth.uid in resource.data.members.map(m, m.uid);
+      // Only creator can delete
+      allow delete: if request.auth != null &&
+        request.auth.uid == resource.data.createdBy;
+    }
+
+    // ─── Expenses ──────────────────────────────────────────────────
+    match /expenses/{expenseId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null &&
+        request.auth.uid == resource.data.paidByUid;
+      allow delete: if request.auth != null &&
+        request.auth.uid == resource.data.paidByUid;
+    }
+
+    // ─── Settlements ───────────────────────────────────────────────
+    match /settlements/{settlementId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if false; // settlements are immutable
+    }
+  }
+}
