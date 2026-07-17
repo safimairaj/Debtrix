@@ -1,10 +1,10 @@
-# 💸 Smart Expense Splitter — Full Flutter App
+# DEBTRIX — Full Flutter App
 
 > A production-ready expense splitting app with an intelligent **Debt Simplification Algorithm** that minimizes the number of payments required between group members.
 
 ---
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```
 lib/
@@ -19,7 +19,7 @@ lib/
 │   ├── auth_service.dart            ← Firebase Auth (signup/login/logout/reset)
 │   └── firestore_service.dart       ← All Firestore CRUD operations
 ├── algorithms/
-│   └── debt_simplifier.dart         ← ⭐ THE CORE ALGORITHM
+│   └── debt_simplifier.dart         ←  THE CORE ALGORITHM
 ├── widgets/
 │   └── app_widgets.dart             ← Reusable UI components
 └── screens/
@@ -29,7 +29,7 @@ lib/
     ├── create_group_screen.dart     ← Create group with member search
     ├── group_screen.dart            ← Group detail (3 tabs)
     ├── add_expense_screen.dart      ← Add expense with 4 split modes
-    └── settlement_screen.dart       ← ⭐ Settlement report + algorithm visualization
+    └── settlement_screen.dart       ←  Settlement report + algorithm visualization
 ```
 
 ---
@@ -95,7 +95,7 @@ android {
 
 ---
 
-## 📦 Install Dependencies
+##  Install Dependencies
 
 ```bash
 flutter pub get
@@ -103,7 +103,7 @@ flutter pub get
 
 ---
 
-## 🚀 Run the App
+##  Run the App
 
 ```bash
 flutter run
@@ -111,7 +111,7 @@ flutter run
 
 ---
 
-## 🧠 The Debt Simplification Algorithm (Core Feature)
+##  The Debt Simplification Algorithm (Core Feature)
 
 Located in `lib/algorithms/debt_simplifier.dart`.
 
@@ -133,21 +133,21 @@ If 5 friends all paid for different things, naively you'd need up to 20 separate
 
 ### Example
 ```
-Group: Rahul, Aditi, Sam — Total: ₹900
+Group: Hamza, Aditi, Sam-- Total: ₹900
 
 Expenses:
-  - Rahul paid ₹600 for dinner → split 3 ways (₹200 each)
+  - Hamza paid ₹600 for dinner → split 3 ways (₹200 each)
   - Aditi paid ₹300 for taxi → split 3 ways (₹100 each)
 
 Net Balances:
-  Rahul:  paid 600, owes 300 → net +300 (creditor)
+  Hamza:  paid 600, owes 300 → net +300 (creditor)
   Aditi:  paid 300, owes 400 → net -100 (debtor)
   Sam:    paid 0,   owes 300 → net -300 (debtor)
 
 Naive approach: 4 separate payments
 Optimized:      2 payments
-  Sam → Rahul : ₹300
-  Aditi → Rahul : ₹100
+  Sam → Hamza : ₹300
+  Aditi → Hamza : ₹100
 
 Saved: 2 transactions ⚡
 ```
@@ -195,7 +195,7 @@ Saved: 2 transactions ⚡
 
 ---
 
-## 📱 Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -210,7 +210,7 @@ Saved: 2 transactions ⚡
 
 ---
 
-## 🗃️ Firestore Data Structure
+##  Firestore Data Structure
 
 ```
 firestore/
@@ -239,9 +239,8 @@ firestore/
 
 ---
 
-## 🎯 For Your Mini Project Presentation
 
-**Key talking points:**
+**Key points:**
 
 1. **Debt Simplification** — "Standard apps just track who owes what. Our app uses a greedy net-balance matching algorithm to minimize the number of payments — we proved this can save up to N-1 transactions in a group of N people."
 
